@@ -1,0 +1,40 @@
+
+======================================================================
+INet-CRC ANALYSIS REPORT
+======================================================================
+Config: pearson | perc=0.9 | cons_thr=0.05
+Patients: 600 | Isolated: 15
+
+--- NETWORKS ---
+  Enzyme: 17,969 edges | d=0.1000
+  Pathway: 17,969 edges | d=0.1000
+  Species: 17,969 edges | d=0.1000
+  Consensus: 34,490 edges | d=0.1919
+  INet iter: 2
+
+--- CLUSTERING ---
+  Louvain: 22 clusters | sizes: [213, 155, 122, 77, 14, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  Leiden: 22 clusters
+  LabelProp: 19 clusters
+
+--- METRICS ---
+  [1]  Silhouette Score:         0.0732
+  [5]  Coverage:                 0.9774
+  [6]  Redundancy (rho):          0.2753
+  [7]  Variety (mean):           0.3895
+  [8]  KW Significant features:  2879 total
+  [9]  Null-model p-value:       0.0196
+  [10] Mean adjacency modularity:0.3235
+  [11] Cross-Layer CC (CLCC):    0.5092
+  [12] Calinski-Harabasz:        34.29
+  [13] Davies-Bouldin:           2.0588
+  [14] Jaccard Cluster Distinct: 0.7577
+  [15] Bootstrap Stability:      0.0017 (k=3)
+  [16] Cophenetic Correlation:   0.2771 (p=0.0323)
+  [17] ROBIN AUC:                0.3994
+  [-] Consensus Modularity:      0.2717
+
+NOT APPLICABLE: [2] ARI, [3] NMI, [4] VI, [18] KM, [19] ACC/MCC, [20] BER/kNN/SVM
+(No ground truth subtype labels and no survival data)
+
+======================================================================

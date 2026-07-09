@@ -1,40 +1,54 @@
 
-======================================================================
+=================================================================
 INet-CRC ANALYSIS REPORT
-======================================================================
-Config: pearson | perc=0.9 | cons_thr=0.05
-Patients: 600 | Isolated: 15
+=================================================================
+Date: 2026-07-09 16:10:11
+Configuration:
+  Similarity Metric: pearson
+  Percentile Threshold: 0.9
+  Consensus Threshold: 0.05
+  Consensus Tolerance: 0.1
+  Consensus Theta: 0.04
 
---- NETWORKS ---
-  Enzyme: 17,969 edges | d=0.1000
-  Pathway: 17,969 edges | d=0.1000
-  Species: 17,969 edges | d=0.1000
-  Consensus: 34,490 edges | d=0.1919
-  INet iter: 2
+Dataset:
+  Positive Patients: 600
+  Layers: Enzyme + Pathway + Species
+  Enzyme features: 2895
+  Pathway features: 551
+  Species features: 917
 
---- CLUSTERING ---
-  Louvain: 22 clusters | sizes: [213, 155, 122, 77, 14, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
-  Leiden: 22 clusters
-  LabelProp: 19 clusters
+Network Statistics:
+  Enzyme edges: 17,969
+  Pathway edges: 17,969
+  Species edges: 17,969
+  Consensus edges: 34,490
+  Intersection (all 3 layers): 4,325
+  INet iterations: 2
 
---- METRICS ---
+Clustering (Louvain):
+  Number of clusters: 22
+  Cluster sizes: 213, 155, 122, 77, 14, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+
+Metrics:
   [1]  Silhouette Score:         0.0732
   [5]  Coverage:                 0.9774
   [6]  Redundancy (rho):          0.2753
   [7]  Variety (mean):           0.3895
   [8]  KW Significant features:  2879 total
-  [9]  Null-model p-value:       0.0196
+  [9]  Null-model p-value:       0.0323
   [10] Mean adjacency modularity:0.3235
   [11] Cross-Layer CC (CLCC):    0.5092
   [12] Calinski-Harabasz:        34.29
   [13] Davies-Bouldin:           2.0588
   [14] Jaccard Cluster Distinct: 0.7577
-  [15] Bootstrap Stability:      0.0017 (k=3)
-  [16] Cophenetic Correlation:   0.2771 (p=0.0323)
-  [17] ROBIN AUC:                0.3994
-  [-] Consensus Modularity:      0.2717
+  [15] Bootstrap Stability:      0.0019 (best k=3)
+  [16] Cophenetic Correlation:   0.2771 (p=0.0476)
+  [17] ROBIN AUC:                0.3945
 
-NOT APPLICABLE: [2] ARI, [3] NMI, [4] VI, [18] KM, [19] ACC/MCC, [20] BER/kNN/SVM
-(No ground truth subtype labels and no survival data)
-
-======================================================================
+NOT APPLICABLE METRICS:
+  [2]  ARI — No ground truth subtype labels
+  [3]  NMI — No ground truth subtype labels
+  [4]  VI — No ground truth subtype labels
+  [18] Kaplan-Meier — No survival data
+  [19] Accuracy/MCC — No ground truth subtype labels
+  [20] BER/kNN/SVM — No ground truth labels or independent cohort

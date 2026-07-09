@@ -3,8 +3,12 @@
     "similarity_metric": "pearson",
     "percentile_threshold": 0.9,
     "consensus_threshold": 0.05,
+    "consensus_tolerance": 0.1,
+    "consensus_theta": 0.04,
     "n_patients": 600,
-    "n_clusters": 22
+    "n_layers": 3,
+    "n_clusters": 22,
+    "clustering_method": "Louvain"
   },
   "networks": {
     "Enzyme": {
@@ -23,34 +27,34 @@
   "consensus": {
     "edges": 34490,
     "density": 0.1919309961046188,
-    "n_isolated": 15,
     "n_iterations": 2
   },
   "clusters": {
+    "method": "Louvain",
     "n_clusters": 22,
     "sizes": [
-      213,
-      155,
-      122,
+      1,
       77,
+      2,
+      1,
+      1,
+      1,
+      1,
+      213,
+      1,
       14,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       2,
-      2,
       1,
       1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
+      122,
+      155
     ]
   },
   "metrics": {
@@ -58,18 +62,19 @@
     "coverage": 0.9773583836322933,
     "redundancy_rho": 0.2752838646933918,
     "variety_mean": 0.3894855955627284,
-    "kw_total_significant": 2879,
-    "consensus_modularity": 0.2716938688590353,
-    "null_model_p": 0.0196078431372549,
+    "kw_total_significant": 2879.0,
+    "null_model_p": 0.03225806451612903,
     "mean_adj_modularity": 0.32353409722444315,
     "cross_layer_cc": 0.5091955000141687,
     "calinski_harabasz": 34.28576467350949,
     "davies_bouldin": 2.058832542113425,
     "jaccard_cluster_distinctness": 0.7576958623608354,
-    "bootstrap_best_k": 3,
-    "bootstrap_stability": 0.0017203813728155343,
+    "bootstrap_stability_best_k": [
+      3,
+      0.001933951338077493
+    ],
     "cophenetic_correlation": 0.2771370629976332,
-    "cophenetic_p": 0.03225806451612903,
-    "robin_auc": 0.3993667033401721
+    "cophenetic_p": 0.047619047619047616,
+    "robin_auc": 0.3945260421371495
   }
 }

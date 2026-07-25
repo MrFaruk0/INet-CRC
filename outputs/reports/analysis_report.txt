@@ -1,54 +1,51 @@
+==============================================================================
+INet-CRC ANALYSIS REPORT (optimized pipeline)
+==============================================================================
+Shared preprocessing: preprocess_microbiata.py (identical for all compared algorithms)
+Best config (44-config sweep): transform=tss_log | similarity=cosine | percentile=0.8 | theta=0.1 | consensus threshold=0.208027 (75th density pct)
+Patients: 600 | layers: 3 (Species/Enzyme/Pathway) | seed=42
 
-=================================================================
-INet-CRC ANALYSIS REPORT
-=================================================================
-Date: 2026-07-09 16:10:11
-Configuration:
-  Similarity Metric: pearson
-  Percentile Threshold: 0.9
-  Consensus Threshold: 0.05
-  Consensus Tolerance: 0.1
-  Consensus Theta: 0.04
+--- LAYER NETWORKS ---
+  Species : 35,940 edges | density=0.2000
+  Enzyme  : 35,940 edges | density=0.2000
+  Pathway : 35,940 edges | density=0.2000
 
-Dataset:
-  Positive Patients: 600
-  Layers: Enzyme + Pathway + Species
-  Enzyme features: 2895
-  Pathway features: 551
-  Species features: 917
+--- CONSENSUS NETWORK (mean of 3 converged layers, thresholded) ---
+  49,295 edges | density=0.2743 | isolated=0 | INet iterations=2 | JW distance 0.7424 -> 0.0350
 
-Network Statistics:
-  Enzyme edges: 17,969
-  Pathway edges: 17,969
-  Species edges: 17,969
-  Consensus edges: 34,490
-  Intersection (all 3 layers): 4,325
-  INet iterations: 2
+--- CASE-SPECIFIC NETWORKS ---
+  Species : 14,341 specific edges (39.9%)
+  Enzyme  : 157 specific edges (0.4%)
+  Pathway : 52 specific edges (0.1%)
 
-Clustering (Louvain):
-  Number of clusters: 22
-  Cluster sizes: 213, 155, 122, 77, 14, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+--- CLUSTERING: Louvain selected (bake-off over 7 algorithms) ---
+  k=3 | sizes=[213, 197, 190] | singletons=0
+  Full bake-off table: outputs/tables/cluster_bakeoff.csv
 
-Metrics:
-  [1]  Silhouette Score:         0.0732
-  [5]  Coverage:                 0.9774
-  [6]  Redundancy (rho):          0.2753
-  [7]  Variety (mean):           0.3895
-  [8]  KW Significant features:  2879 total
-  [9]  Null-model p-value:       0.0323
-  [10] Mean adjacency modularity:0.3235
-  [11] Cross-Layer CC (CLCC):    0.5092
-  [12] Calinski-Harabasz:        34.29
-  [13] Davies-Bouldin:           2.0588
-  [14] Jaccard Cluster Distinct: 0.7577
-  [15] Bootstrap Stability:      0.0019 (best k=3)
-  [16] Cophenetic Correlation:   0.2771 (p=0.0476)
-  [17] ROBIN AUC:                0.3945
+--- METRICS ---
+  [1]  Silhouette (features):        0.0940
+  [-]  Silhouette (consensus graph): 0.1651
+  [2]  ARI (cross-algorithm):        see ari_matrix.csv (primary vs Spectral=0.880)
+  [3]  NMI (cross-algorithm):        see nmi_matrix.csv (primary vs Spectral=0.844)
+  [5]  Coverage:                     0.7722
+  [6]  Redundancy (rho):             0.3658
+  [7]  Variety (mean):               0.2918
+  [8]  KW significant features:      2787 total (Species 245/838, Enzyme 2088/2740, Pathway 454/528)
+  [9]  Null-model p-value:           0.0323
+  [10] Mean-adjacency modularity:    0.4255
+  [11] Cross-Layer CC:               0.5630
+  [12] Calinski-Harabasz:            60.27
+  [13] Davies-Bouldin:               3.3646
+  [14] Jaccard cluster distinctness: 0.5247
+  [15] MULTISCALE BOOTSTRAP AU p-values:
+         cluster 0 (n=190): AU=1.0000 | BP@r=1=1.000 | meanJaccard@r=1=0.743 | significant=YES
+         cluster 1 (n=197): AU=1.0000 | BP@r=1=1.000 | meanJaccard@r=1=0.779 | significant=YES
+         cluster 2 (n=213): AU=1.0000 | BP@r=1=1.000 | meanJaccard@r=1=0.802 | significant=YES
+  [MC] Permutation modularity p:     0.0050 (obs 0.4190 vs null mean 0.0000)
+  [MC] Permutation silhouette p:     0.0050 (obs 0.1651 vs null mean 0.0000)
+  [16] Cophenetic correlation:       0.5311 (p=0.0476)
+  [17] ROBIN AUC:                    0.4717
 
-NOT APPLICABLE METRICS:
-  [2]  ARI — No ground truth subtype labels
-  [3]  NMI — No ground truth subtype labels
-  [4]  VI — No ground truth subtype labels
-  [18] Kaplan-Meier — No survival data
-  [19] Accuracy/MCC — No ground truth subtype labels
-  [20] BER/kNN/SVM — No ground truth labels or independent cohort
+NOT APPLICABLE: [4] VI, [18] KM survival, [19] ACC/MCC, [20] BER/kNN/SVM
+(no ground-truth subtype labels, no survival data, no independent cohort)
+==============================================================================

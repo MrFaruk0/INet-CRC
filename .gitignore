@@ -1,7 +1,6 @@
 /dataset
 .env
 __pycache__/
-outputs/figures/
 outputs/networks/
 generate_best_report.py
 build_notebook.py

@@ -1,80 +1,84 @@
 {
   "config": {
-    "similarity_metric": "pearson",
-    "percentile_threshold": 0.9,
-    "consensus_threshold": 0.05,
-    "consensus_tolerance": 0.1,
-    "consensus_theta": 0.04,
-    "n_patients": 600,
-    "n_layers": 3,
-    "n_clusters": 22,
-    "clustering_method": "Louvain"
+    "transform": "tss_log",
+    "similarity": "cosine",
+    "percentile_threshold": 0.8,
+    "theta": 0.1,
+    "consensus_threshold": 0.20802657268118335,
+    "consensus_threshold_pct": 75,
+    "tolerance": 0.1,
+    "maxiter": 50,
+    "seed": 42
   },
-  "networks": {
-    "Enzyme": {
-      "edges": 17969,
-      "density": 0.09999443516972732
-    },
-    "Pathway": {
-      "edges": 17969,
-      "density": 0.09999443516972732
-    },
-    "Species": {
-      "edges": 17969,
-      "density": 0.09999443516972732
-    }
-  },
+  "primary_algorithm": "Louvain",
+  "n_clusters": 3,
+  "cluster_sizes": [
+    213,
+    197,
+    190
+  ],
   "consensus": {
-    "edges": 34490,
-    "density": 0.1919309961046188,
-    "n_iterations": 2
-  },
-  "clusters": {
-    "method": "Louvain",
-    "n_clusters": 22,
-    "sizes": [
-      1,
-      77,
-      2,
-      1,
-      1,
-      1,
-      1,
-      213,
-      1,
-      14,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      2,
-      1,
-      1,
-      122,
-      155
+    "edges": 49295,
+    "density": 0.2743183082915971,
+    "n_isolated": 0,
+    "convergence": [
+      0.7423692345548886,
+      0.18742514081686967,
+      0.03503675539541529
     ]
   },
+  "case_specific": {
+    "Species": {
+      "specific_edges": 14341,
+      "specificity": 0.3990261547022816
+    },
+    "Enzyme": {
+      "specific_edges": 157,
+      "specificity": 0.0043683917640511966
+    },
+    "Pathway": {
+      "specific_edges": 52,
+      "specificity": 0.0014468558708959378
+    }
+  },
   "metrics": {
-    "silhouette": 0.07322880608630136,
-    "coverage": 0.9773583836322933,
-    "redundancy_rho": 0.2752838646933918,
-    "variety_mean": 0.3894855955627284,
-    "kw_total_significant": 2879.0,
+    "silhouette_features": 0.09396944884918224,
+    "silhouette_graph": 0.16509828933973186,
+    "calinski_harabasz": 60.272846580133944,
+    "davies_bouldin": 3.3645895260461613,
+    "consensus_modularity": 0.41902757737041835,
+    "coverage": 0.772225268269758,
+    "redundancy_rho": 0.36575788792624014,
+    "variety_mean": 0.29182897421628645,
+    "kw_total_significant": 2787,
     "null_model_p": 0.03225806451612903,
-    "mean_adj_modularity": 0.32353409722444315,
-    "cross_layer_cc": 0.5091955000141687,
-    "calinski_harabasz": 34.28576467350949,
-    "davies_bouldin": 2.058832542113425,
-    "jaccard_cluster_distinctness": 0.7576958623608354,
-    "bootstrap_stability_best_k": [
-      3,
-      0.001933951338077493
+    "mean_adj_modularity": 0.42554093610397586,
+    "cross_layer_cc": 0.5630140205216574,
+    "jaccard_distinctness": 0.5247300391754212,
+    "multiscale_bootstrap_AU": [
+      {
+        "cluster": 0,
+        "size": 190,
+        "AU_pvalue": 1.0,
+        "significant_0.95": true
+      },
+      {
+        "cluster": 1,
+        "size": 197,
+        "AU_pvalue": 1.0,
+        "significant_0.95": true
+      },
+      {
+        "cluster": 2,
+        "size": 213,
+        "AU_pvalue": 1.0,
+        "significant_0.95": true
+      }
     ],
-    "cophenetic_correlation": 0.2771370629976332,
+    "permutation_p_modularity": 0.004975124378109453,
+    "permutation_p_silhouette": 0.004975124378109453,
+    "cophenetic": 0.5311318561104171,
     "cophenetic_p": 0.047619047619047616,
-    "robin_auc": 0.3945260421371495
+    "robin_auc": 0.47169369255388977
   }
 }
